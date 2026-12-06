@@ -1,6 +1,6 @@
 {
   "username": "ayberkdt",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "source": "GitHub REST API: public owned repositories and repository language bytes",
   "publicRepositories": 19,
   "stars": 3,
@@ -34,15 +34,15 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 95606968
+      "bytes": 96378234
     },
     {
       "name": "HTML",
-      "bytes": 5436382
+      "bytes": 5441370
     },
     {
       "name": "JavaScript",
-      "bytes": 2109523
+      "bytes": 2187743
     },
     {
       "name": "TeX",
@@ -54,11 +54,11 @@
     },
     {
       "name": "CSS",
-      "bytes": 757952
+      "bytes": 771009
     },
     {
       "name": "Lean",
-      "bytes": 294754
+      "bytes": 432015
     },
     {
       "name": "Shell",
@@ -66,7 +66,7 @@
     },
     {
       "name": "R",
-      "bytes": 78424
+      "bytes": 79025
     },
     {
       "name": "PowerShell",
