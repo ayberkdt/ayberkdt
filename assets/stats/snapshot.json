@@ -1,9 +1,9 @@
 {
   "username": "ayberkdt",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "source": "GitHub REST API: public owned repositories and repository language bytes",
-  "publicRepositories": 19,
-  "stars": 3,
+  "publicRepositories": 18,
+  "stars": 4,
   "followers": 5,
   "languageRepositories": [
     "Polar-Precursor",
@@ -19,7 +19,6 @@
     "lunaris",
     "metinoskop",
     "oracle-adaptive",
-    "panoya",
     "team-beautiful",
     "toporlogy",
     "uumk",
@@ -38,15 +37,11 @@
     },
     {
       "name": "HTML",
-      "bytes": 5463174
+      "bytes": 5461980
     },
     {
       "name": "JavaScript",
-      "bytes": 2329089
-    },
-    {
-      "name": "TypeScript",
-      "bytes": 1083544
+      "bytes": 2250152
     },
     {
       "name": "TeX",
@@ -54,11 +49,15 @@
     },
     {
       "name": "CSS",
-      "bytes": 779625
+      "bytes": 708118
     },
     {
       "name": "Lean",
       "bytes": 432015
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 121001
     },
     {
       "name": "Shell",
