@@ -1,31 +1,81 @@
-<p>
-  <a href="https://ayberkdemirkanat.vercel.app/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/header-still.svg">
-    <img width="100%" src="./assets/astro-readme-header.svg" alt="Ayberk Demirkanat, Astronautical Engineering. Istanbul at dusk, seen from orbit."></picture></a>
+<p align="center">
+  <a href="https://ayberkdemirkanat.vercel.app/"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/header-still.svg">
+    <img width="100%" src="./assets/astro-readme-header.svg" alt="Ayberk Demirkanat · Astronautical Engineering at Istanbul Technical University · Portfolio">
+  </picture></a>
 </p>
-
-[**ayberkdemirkanat.vercel.app**](https://ayberkdemirkanat.vercel.app/) &nbsp; · &nbsp; [Türkçe](https://ayberkdemirkanat.vercel.app/tr) &nbsp; · &nbsp; [Research](https://ayberkdemirkanat.vercel.app/research) &nbsp; · &nbsp; [LinkedIn](https://www.linkedin.com/in/ayberk-demirkanat-68901722a) &nbsp; · &nbsp; [Email](mailto:ayberkdemirkanat@gmail.com)
-
-I’m in my final year of astronautical engineering at Istanbul Technical University. I’m building [Sidera](https://ayberkdemirkanat.vercel.app/projects/sidera), a Python platform for simulating spacecraft missions around Earth, the Moon and Mars.
-
-I test Sidera by replaying real flights. For Sentinel-1A, I used the maneuvers in the operator’s log and compared the orbit my code predicted with the one the satellite flew.
 
 <p align="center">
-  <a href="https://ayberkdemirkanat.vercel.app/projects/sidera"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/sidera-still.webp"><img width="100%" src="./assets/projects/sidera.webp" alt="Sidera · Explore mission replays for Earth, the Moon and Mars. The clip shows lunar orbits and the gravity field."></picture></a><br>
-  <a href="https://github.com/ayberkdt/Rocket-Propulsion-Lab"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/nozzle-still.webp"><img width="50%" src="./assets/projects/nozzle.webp" alt="Rocket Propulsion Lab · Nozzle flow from sea level to vacuum. Open the Python source."></picture></a><a href="https://github.com/ayberkdt/toporlogy"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/cantilever-still.webp"><img width="50%" src="./assets/projects/cantilever.webp" alt="toporlogy · 3D topology optimization illustrated with a cantilever. Open the finite element code."></picture></a><br>
-  <a href="https://ayberkdemirkanat.vercel.app/projects/sunumatik"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/black-hole-still.webp"><img width="100%" src="./assets/projects/black-hole.webp" alt="Sunumatik · A ray-traced accretion disk. Open the interactive physics scenes."></picture></a>
+  <strong><a href="https://ayberkdemirkanat.vercel.app/">Portfolio</a></strong> &nbsp;·&nbsp;
+  <a href="https://ayberkdemirkanat.vercel.app/research">Research</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/ayberk-demirkanat-68901722a">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:ayberkdemirkanat@gmail.com">Email</a>
 </p>
 
-[Run the nozzle simulation](https://ayberkdemirkanat.vercel.app/projects/rocket-propulsion-lab) · [Try topology optimization](https://ayberkdemirkanat.vercel.app/projects/topology-optimization) · [All projects](https://ayberkdemirkanat.vercel.app/projects)
+I’m in my final year of astronautical engineering. I write software to study spacecraft trajectories, rocket engines and lightweight structures. For my presentations, I turn the models into interactive simulations.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ayberkdemirkanat.vercel.app/projects/sidera"><picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/sidera-still.webp">
+        <img width="100%" src="./assets/projects/sidera.webp" alt="Mission tracks over lunar terrain and a family of halo orbits.">
+      </picture></a>
+      <br>
+      <strong><a href="https://ayberkdemirkanat.vercel.app/projects/sidera">Sidera</a></strong>
+      <br>
+      Orbit determination and mission replay
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ayberkdemirkanat.vercel.app/projects/rocket-propulsion-lab"><picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/nozzle-still.webp">
+        <img width="100%" src="./assets/projects/nozzle.webp" alt="A nozzle cross section shows the exhaust plume changing with ambient pressure.">
+      </picture></a>
+      <br>
+      <strong><a href="https://github.com/ayberkdt/Rocket-Propulsion-Lab">Rocket Propulsion Lab</a></strong>
+      <br>
+      Combustion, nozzle flow and heat transfer
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://ayberkdemirkanat.vercel.app/projects/toporlogy"><picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/cantilever-still.webp">
+        <img width="100%" src="./assets/projects/cantilever.webp" alt="A three-dimensional cantilever design from Sunumatik’s topology optimization scene.">
+      </picture></a>
+      <br>
+      <strong><a href="https://github.com/ayberkdt/toporlogy">toporlogy</a></strong>
+      <br>
+      Finite elements and topology optimization
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://ayberkdemirkanat.vercel.app/projects/sunumatik"><picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/black-hole-still.webp">
+        <img width="100%" src="./assets/projects/black-hole.webp" alt="A ray-traced view of light bending around a Schwarzschild black hole.">
+      </picture></a>
+      <br>
+      <strong><a href="https://ayberkdemirkanat.vercel.app/projects/sunumatik">Sunumatik</a></strong>
+      <br>
+      Interactive physics simulations in WebGL
+    </td>
+  </tr>
+</table>
+
+<p align="center"><a href="https://ayberkdemirkanat.vercel.app/projects">View all projects →</a></p>
 
 ## Research and design
 
-**[From 152 kg of steel to 38.5 kg of titanium](https://ayberkdemirkanat.vercel.app/projects/topology-optimization)**<br>
-For EUROAVIA Ideathon 2026, our team redesigned an engine cowling bracket. We could change its shape and material, but every bolt and pin hole had to stay in place. I wrote the [analysis code](https://github.com/ayberkdt/team-beautiful) and checked the stresses against hand calculations and Ansys. We placed second.
+**[Replaying Sentinel-1A](https://ayberkdemirkanat.vercel.app/projects/sidera)**<br>
+I built Sidera to simulate spacecraft missions around Earth, the Moon and Mars. To test it, I replayed the maneuvers in Sentinel-1A’s flight log and compared the orbit my code predicted with the one the satellite flew.
+
+**[An engine cowling bracket, from 152 kg to 38.5 kg](https://ayberkdemirkanat.vercel.app/projects/topology-optimization)**<br>
+For EUROAVIA Ideathon 2026, our team replaced a steel bracket with a titanium design. We could change its shape and material, but every bolt and pin hole had to stay in place. I wrote the [analysis code](https://github.com/ayberkdt/team-beautiful) and checked the stresses against hand calculations and Ansys. Our team placed second.
 
 **[Seven days in lunar orbit](https://github.com/ayberkdt/lunar-gravity-force-trajectory-gap)**<br>
-I tried spending more of a fixed computing budget on gravity calculations close to the Moon. The force error fell by nearly a factor of five, but after seven simulated days the position error was larger. I’m now studying [which parts of an orbit are most sensitive to those errors](https://github.com/ayberkdt/oracle-adaptive).
+I tried spending more of a fixed computing budget on gravity calculations close to the Moon. The force error fell by nearly a factor of five, but after seven simulated days the position error was larger. I’m now using [Oracle Adaptive](https://github.com/ayberkdt/oracle-adaptive) to study where along an orbit those errors matter most.
 
-[AIAA SciTech 2027](https://ayberkdemirkanat.vercel.app/research) accepted my extended abstract on neural gravity models for [Lunaris](https://github.com/ayberkdt/lunaris) and selected the work for the Student Paper Competition.
+**[AIAA SciTech 2027](https://ayberkdemirkanat.vercel.app/research)**<br>
+My work on neural gravity models for [Lunaris](https://github.com/ayberkdt/lunaris) was accepted as an extended abstract and selected for the Student Paper Competition.
 
 ## Other software
 
@@ -60,4 +110,4 @@ I tried spending more of a fixed computing budget on gravity calculations close 
 
 ---
 
-[Portfolio](https://ayberkdemirkanat.vercel.app/) · [ORCID](https://orcid.org/0009-0009-1700-1935) · [ayberkdemirkanat@gmail.com](mailto:ayberkdemirkanat@gmail.com) · [Animation credits](./assets/projects/README.md)
+[Türkçe](https://ayberkdemirkanat.vercel.app/tr) · [ORCID](https://orcid.org/0009-0009-1700-1935) · [Repositories](https://github.com/ayberkdt?tab=repositories) · [Animation credits](./assets/projects/README.md)
