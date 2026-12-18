@@ -1,21 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280" role="img" aria-labelledby="title desc">
-  <title id="title">GitHub at a glance</title>
-  <desc id="desc">Public repositories: 19. Stars earned: 5. Followers: 5. Source languages: 13</desc>
-  <rect x="0.5" y="0.5" width="439" height="279" rx="12" fill="#101217" stroke="#383b45"/>
-  <path d="M24 1h42" stroke="#e4ae60" stroke-width="2"/>
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="24" y="38" font-size="19" font-weight="700" fill="#f5f1e8">GitHub at a glance</text>
-    <text x="24" y="99" font-size="34" font-weight="700" fill="#e4ae60">19</text>
-    <text x="24" y="123" font-size="13" fill="#cbd5e1">Public repositories</text>
-    <text x="236" y="99" font-size="34" font-weight="700" fill="#8ec7f7">5</text>
-    <text x="236" y="123" font-size="13" fill="#cbd5e1">Stars earned</text>
-    <text x="24" y="188" font-size="34" font-weight="700" fill="#80d1b5">5</text>
-    <text x="24" y="212" font-size="13" fill="#cbd5e1">Followers</text>
-    <text x="236" y="188" font-size="34" font-weight="700" fill="#c6adeb">13</text>
-    <text x="236" y="212" font-size="13" fill="#cbd5e1">Source languages</text>
-    <path d="M24 242h392" stroke="#383b45"/>
-    <circle cx="28" cy="260" r="3" fill="#80d1b5"/>
-    <text x="39" y="264" font-size="11" fill="#94a3b8">PUBLIC DATA · 2026-12-18 UTC</text>
-    <text x="416" y="264" text-anchor="end" font-size="11" fill="#94a3b8">@ayberkdt</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="114" viewBox="0 0 960 114" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub profile</title>
+  <desc id="desc">Public repositories: 19. Stars: 5. Followers: 5. Languages: 13. Updated 2026-12-18 UTC.</desc>
+  <style>
+    .compact { display: none }
+    @media (max-width: 620px) {
+      .wide { display: none }
+      .compact { display: inline }
+    }
+  </style>
+  <rect width="960" height="114" rx="10" fill="#080f1b"/>
+  <path d="M240 26v62M480 26v62M720 26v62" stroke="#28364a"/>
+  <g text-anchor="middle" fill="#fafafa" font-family="Segoe UI, Arial, sans-serif">
+    <g transform="translate(120 0)">
+      <path class="wide" transform="translate(-37 30)" d="M4 19V5a3 3 0 0 1 3-3h13v15H7a2.5 2.5 0 0 0 0 5h13m-2-5v5M9 6v7" fill="none" stroke="#eec18a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="wide" x="17" y="54" font-size="36" font-weight="600">19</text>
+      <text class="wide" y="84" font-size="18" fill="#c3d3e6">Public repositories</text>
+      <text class="compact" y="56" font-size="54" font-weight="600">19</text>
+      <text class="compact" y="96" font-size="34" fill="#c3d3e6">Repos</text>
+    </g>
+    <g transform="translate(360 0)">
+      <path class="wide" transform="translate(-27 30)" d="M12 2l3.1 6.4 7 1-5 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-5 7-1Z" fill="none" stroke="#eec18a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="wide" x="17" y="54" font-size="36" font-weight="600">5</text>
+      <text class="wide" y="84" font-size="18" fill="#c3d3e6">Stars</text>
+      <text class="compact" y="56" font-size="54" font-weight="600">5</text>
+      <text class="compact" y="96" font-size="34" fill="#c3d3e6">Stars</text>
+    </g>
+    <g transform="translate(600 0)">
+      <path class="wide" transform="translate(-27 30)" d="M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6" fill="none" stroke="#eec18a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="wide" x="17" y="54" font-size="36" font-weight="600">5</text>
+      <text class="wide" y="84" font-size="18" fill="#c3d3e6">Followers</text>
+      <text class="compact" y="56" font-size="54" font-weight="600">5</text>
+      <text class="compact" y="96" font-size="34" fill="#c3d3e6">Followers</text>
+    </g>
+    <g transform="translate(840 0)">
+      <path class="wide" transform="translate(-37 30)" d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18" fill="none" stroke="#eec18a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="wide" x="17" y="54" font-size="36" font-weight="600">13</text>
+      <text class="wide" y="84" font-size="18" fill="#c3d3e6">Languages</text>
+      <text class="compact" y="56" font-size="54" font-weight="600">13</text>
+      <text class="compact" y="96" font-size="34" fill="#c3d3e6">Languages</text>
+    </g>
   </g>
 </svg>

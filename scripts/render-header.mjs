@@ -1,12 +1,14 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 if (!process.argv[2] || !process.argv[3]) {
-  throw new Error('Usage: node scripts/render-header.mjs <portfolio-root> <ttf-directory> (see assets/projects/README.md)');
+  throw new Error('Usage: node scripts/render-header.mjs <portfolio-root> <work-directory> (see assets/projects/README.md)');
 }
 const site = resolve(process.argv[2]);
 const { create } = await import(pathToFileURL(join(site,'node_modules/fontkitten/dist/index.js')));
+const sharp = createRequire(join(site,'package.json'))('sharp');
 const publicDir = join(site,'public');
 const faces = ['archivo','mono'].map(name => create(readFileSync(join(process.argv[3], name + '.ttf'))));
 
@@ -26,89 +28,113 @@ function type(label, x, y, size, weight, spacing, color, face = 0) {
   return `<g fill="${color}" transform="translate(${x},${y}) scale(${scale},${-scale})">${glyphs.join('')}</g>`;
 }
 
-const dataFile = join(publicDir, 'vendor/site/sidera/halo-l2.json');
-const { members } = JSON.parse(readFileSync(dataFile, 'utf8'));
 
-function project(points, azimuth, elevation, tilt) {
-  const a = azimuth * Math.PI / 180, b = elevation * Math.PI / 180, t = tilt * Math.PI / 180;
-  const xy = [];
-  for (let i = 0; i < points.length; i += 3) {
-    const [x, y, z] = points.slice(i, i + 3);
-    const u = y * Math.cos(a) - x * Math.sin(a);
-    const v = (x * Math.cos(a) + y * Math.sin(a)) * Math.sin(b) - z * Math.cos(b);
-    xy.push([u * Math.cos(t) - v * Math.sin(t), u * Math.sin(t) + v * Math.cos(t)]);
+// Orthographic projection. Coordinates point east, north and towards the camera.
+const {sin,cos,sqrt,exp,PI,asin,atan2} = Math;
+const rad = PI / 180;
+const width = 1840, height = 576, cx = 1970, cy = 2910, radius = 2640;
+const lat = -25 * rad, lon = 44 * rad;
+const clamp = n => Math.max(0, Math.min(1, n));
+const smooth = n => clamp(n) ** 2 * (3 - 2 * clamp(n));
+let seed = 4101;
+const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+async function texture(name) {
+  const {data,info} = await sharp(join(publicDir, 'vendor/sunumatik/presets/earth_advanced/textures', name))
+    .raw().toBuffer({resolveWithObject:true});
+  const {width:w,height:h,channels:n} = info;
+  return (u,v,k) => {
+    const x = u*(w-1), y = v*(h-1), dx = x%1, dy = y%1;
+    const p = (Math.floor(y)*w + Math.floor(x))*n + k;
+    return (1-dy)*((1-dx)*data[p]+dx*data[p+n]) + dy*((1-dx)*data[p+w*n]+dx*data[p+(w+1)*n]);
+  };
+}
+
+
+// Sample the globe at twice the output resolution. The light layer switches on
+// across the terminator and the limb brightens with optical path length.
+async function planet() {
+  const [day,cloud,lights] = await Promise.all(['earth_atmos_2048.jpg','earth_clouds_1024.png','earth_lights_2048.png'].map(texture));
+  const w = width*2, h = height*2;
+  const buf = Buffer.alloc(w*h*3);
+  for(let y=0; y<h; y++) for(let x=0; x<w; x++){
+    const a = (x/2 - cx)/radius, b = (cy - y/2)/radius;
+    const r = Math.hypot(a,b), d = (r-1)*radius;
+    const glow = .26+.74*smooth((a+.55)/.4);
+    const rgb = [4,9,17];
+    if(d>0){
+      const air = glow*(.13*exp(-d/130)+.52*exp(-d/22)+.71*exp(-d/5));
+      for(let k=0;k<3;k++) rgb[k]+=[55,145,255][k]*air;
+    } else {
+      const z = sqrt(1-r*r);
+      const u = (lon + atan2(a,z*cos(lat)-b*sin(lat)))/(2*PI)+.5;
+      const v = .5-asin(b*cos(lat)+z*sin(lat))/PI;
+      const sun = .69*a+.40*b-.60*z;
+      const lit = Math.sqrt(smooth((sun+.065)/.35));
+      const night = smooth((-sun+.025)/.12);
+      const clouds = cloud(u,v,3)/255;
+      const city = Math.max(0,(lights(u,v,0)-9)/246)**1.6*night;
+      const haze = glow * exp(-z*6);
+      for(let k=0;k<3;k++){
+        const land = day(u,v,k)*(1-clouds*.8);
+        const blue = [18,48,95][k];
+        rgb[k] = [3,7,13][k] + lit*(land*[.64,.82,1][k] + clouds*191 + blue*.4)
+          + night*(land*.07+clouds*19) + city*[315,176,66][k]
+          + haze*[100,155,245][k] + glow*exp(d/7)*[97,102,110][k];
+      }
+    }
+    const grain=(random()-.5)*(d>0 ? 2.2 : 8);
+    const opacity=smooth((x/2-100)/850);
+    for(let k=0;k<3;k++) buf[(y*w+x)*3+k]=Math.round(255*clamp((rgb[k]*opacity+[4,9,17][k]*(1-opacity)+grain)/255));
   }
-  return xy;
+  return sharp(buf,{raw:{width:w,height:h,channels:3}}).resize(width).jpeg({quality:95, chromaSubsampling:'4:4:4'}).toBuffer();
 }
-function fit(paths, cx, cy, width, height) {
-  const all = paths.flat(), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
-  const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
-  const scale = Math.min(width / (right - left), height / (bottom - top));
-  return paths.map(path => path.map(([x,y]) => [
-    +(cx + (x - (left + right) / 2) * scale).toFixed(1),
-    +(cy + (y - (top + bottom) / 2) * scale).toFixed(1)
-  ]));
+const sky = (await planet()).toString('base64');
+const stars = [];
+for(let i=0;i<950;i++){
+  const x = Math.floor(width*random()), y = Math.floor(height*random());
+  if(Math.hypot(x-cx,y-cy) < radius+10) continue;
+  const alpha = (.18 + random()*.65) * (x<875 ? .43 : 1);
+  stars.push(`<circle cx="${x}" cy="${y}" r="${(.45+random()**5*1.4).toFixed(2)}" opacity="${alpha.toFixed(2)}"/>`);
 }
-
-const paths = fit(members.map(m => project(m.points, 30, 40, -54)), 974, 160, 406, 260);
-const tracks = new Map([[1, '#f3b96b'], [6, '#94ceff'], [12, '#fff4de']]);
-const lines = [], markers = [], stillMarkers = [], styles = [];
-for (const [i, points] of paths.entries()) {
-  const color = tracks.get(i);
-  const ink = color ?? (i < 5 ? '#e4ae60' : '#84b5e4');
-  lines.push(`<path d="M${points.join(' ')}Z" stroke="${ink}" opacity="${color ? 1 : 0.46}" stroke-width="${color ? 2.1 : 1.25}"/>`);
-  if (!color) continue;
-
-  // One second per simulated day. Time samples retain the change in speed near perilune.
-  const keys = points.map(([x,y], k) =>
-    `${+(100 * k / (points.length - 1)).toFixed(3)}%{transform:translate(${x}px,${y}px)}`
-  );
-  styles.push(`@keyframes orbit${i}{${keys.join('')}}`);
-  const phase = (i * 0.31) % 1;
-  const start = points[Math.round(phase * (points.length - 1))];
-  styles.push(`.body${i}{transform:translate(${start[0]}px,${start[1]}px);animation:orbit${i} ${members[i].periodDays}s linear infinite}`);
-  const dot = (lag, content) => `<g class="body${i}" style="animation-delay:${(lag - phase * members[i].periodDays).toFixed(3)}s">${content}</g>`;
-  markers.push(`<g fill="${color}">`);
-  for (let k = 16; k > 0; k--) {
-    markers.push(dot(k * 0.022, `<circle class="trail" r="${(3.8 - k * 0.14).toFixed(2)}" opacity="${(0.8 - k * 0.046).toFixed(2)}"/>`));
+const work=process.argv[3];
+const movie=readFileSync(join(work,'orbiter.webp'));
+// These are full RGBA frames. WebP defaults to blending with the previous frame,
+// which would leave solar-panel trails in the transparent pixels.
+for (let i = 12; i < movie.length; ) {
+  const size = movie.readUInt32LE(i + 4);
+  if (movie.toString('ascii', i, i + 4) === 'ANMF') {
+    if (movie.readUIntLE(i + 14, 3) !== 959 || movie.readUIntLE(i + 17, 3) !== 575) {
+      throw new Error('Expected full 960 × 576 WebP frames');
+    }
+    movie[i + 23] |= 2;
   }
-  const head = '<circle r="14" opacity=".12"/><circle r="8" opacity=".25"/><circle r="5.5"/><circle r="2.8" fill="#fff"/>';
-  markers.push(dot(0, head), '</g>');
-  stillMarkers.push(`<g fill="${color}" transform="translate(${start})">${head}</g>`);
+  i += 8 + size + size % 2;
 }
+const still=await sharp(join(work,'sat-000.png')).webp({quality:96}).toBuffer();
 
-const render = (animated) => `<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="640" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
-  <title id="title">Ayberk Demirkanat · Scientific computing and simulation</title>
-  <desc id="desc">Astronautical Engineering at Istanbul Technical University. Three markers follow Sidera's computed L2 halo orbits.</desc>
-${animated ? `  <style>
-    ${styles.join('\n    ')}
-    @media (prefers-reduced-motion:reduce){g{animation:none!important}.trail{display:none}}
-  </style>` : ''}
+function render(frames) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1840" height="576" viewBox="0 0 1840 576" role="img" aria-labelledby="title desc">
+  <title id="title">Ayberk Demirkanat</title>
+  <desc id="desc">Astronautical Engineering at Istanbul Technical University. A satellite over Earth's sunlit limb.</desc>
   <style>
-    @media (max-width:520px) {
-      #field-name { transform:translate(49px,80px) scale(1.6) }
-      #name { transform:translate(47px,183px) scale(1.035) }
-      #university { transform:translate(49px,259px) scale(1.36) }
+    @media (max-width: 580px) {
+      .field { transform: translate(-40px,-107px) scale(1.5) }
+      .school { transform: translate(-37px,-155px) scale(1.47) }
     }
   </style>
   <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#a6c4ed" stroke-opacity=".085"/>
-      <circle r="1.7" fill="#96accc" opacity=".33"/>
-    </pattern>
-    <linearGradient id="fade"><stop offset=".43" stop-color="white" stop-opacity="0"/><stop offset=".8" stop-color="white"/></linearGradient>
-    <mask id="field"><rect width="1200" height="320" fill="url(#fade)"/></mask>
+    <clipPath id="aperture"><rect width="1840" height="576" rx="18"/></clipPath>
   </defs>
-  <rect width="1200" height="320" rx="16" fill="#0b111b"/>
-  <rect width="1200" height="320" rx="16" fill="url(#grid)" mask="url(#field)"/>
-  <g fill="none" stroke-linejoin="round">
-    ${lines.join('\n    ')}
+  <g clip-path="url(#aperture)">
+    <image width="1840" height="576" xlink:href="data:image/jpeg;base64,${sky}"/>
+    <g fill="#cadff8">${stars.join('')}</g>
+    <image x="880" width="960" height="576" xlink:href="data:image/webp;base64,${frames.toString('base64')}"/>
   </g>
-  ${(animated ? markers : stillMarkers).join('\n  ')}
-  <g id="field-name" transform="translate(58,92)">${type('ASTRONAUTICAL ENGINEERING',0,0,20,560,2.3,'#edbc7e',1)}</g>
-  <g id="name" transform="translate(56,187)">${type('Ayberk Demirkanat',0,0,80,600,-3.3,'#f4f6fb')}</g>
-  <g id="university" transform="translate(58,244)">${type('Istanbul Technical University',0,0,31,410,-0.65,'#bccad9')}</g>
-</svg>
-`;
-writeFileSync('assets/astro-readme-header.svg', render(true));
-writeFileSync('assets/projects/header-still.svg', render(false));
+  <g class="field">${type('ASTRONAUTICAL ENGINEERING',80,187,29,530,3,'#eec18a',1)}</g>
+  ${type('Ayberk Demirkanat',76,310,98,600,-4.1,'#fafafa')}
+  <g class="school">${type('Istanbul Technical University',79,391,43,400,-1,'#c3d3e6')}</g>
+</svg>\n`;
+}
+writeFileSync('assets/astro-readme-header.svg',render(movie));
+writeFileSync('assets/projects/header-still.svg',render(still));

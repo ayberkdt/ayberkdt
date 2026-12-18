@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://ayberkdemirkanat.vercel.app/"><picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/header-still.svg">
-    <img width="100%" src="./assets/astro-readme-header.svg" alt="Ayberk Demirkanat · Astronautical Engineering at Istanbul Technical University · Portfolio">
+    <img width="100%" src="./assets/astro-readme-header.svg" alt="Ayberk Demirkanat · Astronautical Engineering at Istanbul Technical University · A satellite in orbit above Earth · Portfolio">
   </picture></a>
 </p>
 
@@ -61,14 +61,12 @@ I’m in my final year of astronautical engineering. I write software to study s
   </tr>
 </table>
 
-<p align="center"><a href="https://ayberkdemirkanat.vercel.app/projects">View all projects →</a></p>
-
 ## Research and design
 
 **[Replaying Sentinel-1A](https://ayberkdemirkanat.vercel.app/projects/sidera)**<br>
 I built Sidera to simulate spacecraft missions around Earth, the Moon and Mars. To test it, I replayed the maneuvers in Sentinel-1A’s flight log and compared the orbit my code predicted with the one the satellite flew. For missions in the design stage, I can feed thrust and mass flow from [Rocket Propulsion Lab](https://ayberkdemirkanat.vercel.app/projects/rocket-propulsion-lab) directly into Sidera.
 
-**[An engine cowling bracket, from 152 kg to 38.5 kg](https://ayberkdemirkanat.vercel.app/projects/topology-optimization)**<br>
+**[An engine cowling bracket, from 152 kg to 38.5 kg](https://ayberkdemirkanat.vercel.app/projects/topology-optimization)**<br>
 For EUROAVIA Ideathon 2026, our team replaced a steel bracket with a titanium design. We could change its shape and material, but every bolt and pin hole had to stay in place. I wrote the [analysis code](https://github.com/ayberkdt/team-beautiful) and checked the stresses against hand calculations and Ansys. Our team placed second.
 
 **[Seven days in lunar orbit](https://github.com/ayberkdt/lunar-gravity-force-trajectory-gap)**<br>
@@ -77,37 +75,34 @@ I tried spending more of a fixed computing budget on gravity calculations close 
 **[AIAA SciTech 2027](https://ayberkdemirkanat.vercel.app/research)**<br>
 My work on neural gravity models for [Lunaris](https://github.com/ayberkdt/lunaris) was accepted as an extended abstract and selected for the Student Paper Competition.
 
-## Other software
+## Research tools
 
-[**uncertis**](https://github.com/ayberkdt/Stats-Lab) estimates how often a design might fail. In the [bracket example](https://ayberkdemirkanat.vercel.app/projects/uncertis), you can see which combinations of load and material strength push it past its limit.
+<table>
+  <tr><th width="20%" align="left">Project</th><th width="900" align="left">How I use it</th></tr>
+  <tr>
+    <td><a href="https://github.com/ayberkdt/Stats-Lab">uncertis</a></td>
+    <td>Estimate the risk of bracket failure under varying loads.</td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/ayberkdt/astrostuff">kozmos</a></td>
+    <td>Calibrate telescope images and trace light around black holes.</td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/ayberkdt/YKN">YKN</a></td>
+    <td>Find which results I need to revisit when an assumption changes.</td>
+  </tr>
+  <tr>
+    <td><a href="https://github.com/ayberkdt/Polar-Precursor">Polar Precursor</a></td>
+    <td>Test whether polar data improves storm-time density forecasts.</td>
+  </tr>
+</table>
 
-[**kozmos**](https://github.com/ayberkdt/astrostuff) is my astronomy library. I use it to calibrate telescope images and trace light around black holes. Each function cites the source of its equations.
+[All projects and live demos →](./docs/projects.md)
 
-[**YKN**](https://github.com/ayberkdt/YKN) keeps track of what my research notes depend on. If I revise an assumption, it shows me which results I need to check again.
-
-<details>
-<summary>More repositories and live demos</summary>
-
-- **Space weather** · [Polar Precursor](https://github.com/ayberkdt/Polar-Precursor) tests whether polar observations improve thermospheric density forecasts at lower latitudes during storms.
-- **Satellites** · [Anomaly detection in telemetry](https://github.com/ayberkdt/Satellite-Anomaly-Knowladge) · [GEO link budgets](https://github.com/ayberkdt/link_budget_analysis) · [Gravity model uncertainty](https://github.com/ayberkdt/vesp-uq) · [Lunaris demo](https://lunaris-showcase.vercel.app/)
-- **Computer vision** · [Object detection and tracking with YOLOv8 and CSRT](https://github.com/ayberkdt/YOLOv8-CSRT)
-- **Writing and figures** · [Metinoskop](https://github.com/ayberkdt/metinoskop) for Turkish prose · [datawiz](https://datawiz-art.vercel.app/) for scientific figures
-- **Web** · [UniRank](https://uni-ranks.vercel.app/) ([code](https://github.com/ayberkdt/UniRank)) · [Paritera](https://paritera.vercel.app/) · [İTÜ UUMK](https://uumk.vercel.app/) ([code](https://github.com/ayberkdt/uumk)) · [Antra Tech](https://antra-tech.vercel.app/) ([code](https://github.com/ayberkdt/antra-tech))
-
-</details>
-
-<details>
-<summary>GitHub activity</summary>
+<a href="./docs/profile-stats.md"><img width="100%" src="./assets/stats/overview.svg" alt="GitHub statistics for public repositories, stars, followers and languages. Open the language breakdown and methodology."></a>
 
 <p align="center">
-  <a href="https://github.com/ayberkdt?tab=repositories"><img width="400" src="./assets/stats/overview.svg" alt="Public repositories, stars, followers and language counts"></a>
-  <a href="./assets/stats/snapshot.json"><img width="400" src="./assets/stats/languages.svg" alt="Share of public source code by language, measured in bytes"></a>
-  <br>
-  <sub><a href="./docs/profile-stats.md">Method</a> · <a href="https://github.com/ayberkdt/ayberkdt/actions/workflows/update-profile-stats.yml">Update history</a></sub>
+  <a href="https://ayberkdemirkanat.vercel.app/tr">Türkçe</a> ·
+  <a href="https://orcid.org/0009-0009-1700-1935">ORCID</a> ·
+  <a href="./assets/projects/README.md">Animations</a>
 </p>
-
-</details>
-
----
-
-[Türkçe](https://ayberkdemirkanat.vercel.app/tr) · [ORCID](https://orcid.org/0009-0009-1700-1935) · [Repositories](https://github.com/ayberkdt?tab=repositories) · [Animation credits](./assets/projects/README.md)

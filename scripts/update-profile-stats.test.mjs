@@ -63,6 +63,17 @@ test('handles an empty language set and escapes SVG labels', () => {
   assert.ok(Math.abs(widths.reduce((sum, width) => sum + width, 0) - 392) < 0.01);
 });
 
+test('shows the same totals in wide and compact views', () => {
+  const svg = renderOverview({
+    publicRepositories: 23, stars: 91, followers: 34, updated: '2026-09-11',
+    languages: [{ name: 'Python', bytes: 1 }, { name: 'C', bytes: 5 }],
+  });
+  for (const view of ['wide', 'compact']) {
+    const values = [...svg.matchAll(new RegExp(`<text class="${view}"[^>]*>([0-9]+)</text>`, 'g'))];
+    assert.deepEqual(values.map(match => Number(match[1])), [23, 91, 34, 2]);
+  }
+});
+
 test('retries transient server errors and fails clearly on rate-limit denial', async () => {
   let calls = 0;
   const result = await githubRequest('/users/ayberkdt', {

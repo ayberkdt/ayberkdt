@@ -1,17 +1,22 @@
 # How the animations were made
 
-## Sidera halo orbits
+## Satellite over Earth
 
-The [cover](../astro-readme-header.svg) shows 22 halo orbits around the Earth–Moon L₂ point. The [renderer](../../scripts/render-header.mjs) projects [Sidera’s trajectory samples](https://ayberkdemirkanat.vercel.app/vendor/site/sidera/halo-l2.json) onto the page. The three markers travel at one simulated day per second, each starting at a different phase.
+The [cover](../astro-readme-header.svg) is an eight-second loop at 24 fps. The [Three.js scene](../../scripts/header/orbiter.mjs) uses the orbiter from my [Sunumatik](https://ayberkdemirkanat.vercel.app/projects/sunumatik) presentations. I added the camera optics and adjusted the solar panels and antenna for a close pass. The camera moves around the model as it crosses the frame. This is an illustration, with no specific spacecraft or orbital speed implied.
 
-The name and university are vector outlines in Archivo. The field of study uses JetBrains Mono. Both cover variants enlarge the smaller lettering on narrow screens.
+The [renderer](../../scripts/render-header.mjs) projects the day, cloud and night-light textures from Sunumatik’s Earth preset onto a sphere and shades the atmosphere at the horizon. It combines the still background, the transparent animated WebP and vector lettering in Archivo and JetBrains Mono. The [reduced-motion version](./header-still.svg) uses the first frame.
 
-To rebuild the animated and still SVGs, use a local copy of the portfolio with its assets and `fontkitten` 1.0.3 installed. From the root of the profile repository, run these commands with FontTools and Brotli installed. Adjust the path to the portfolio as needed.
+### Rebuild
+
+Use a local portfolio checkout with its dependencies including `sharp` and `fontkitten`, plus Node.js 24, Playwright with Chromium, FontTools with Brotli, and FFmpeg with libwebp. Set `PLAYWRIGHT_PATH` to the package path if Playwright is installed elsewhere. Set `CHROME_PATH` to use an existing Chrome executable. Run from the profile repository, adjusting the portfolio and temporary paths as needed.
 
 ```sh
-fonttools ttLib.woff2 decompress ../web-cv/public/fonts/archivo/archivo.woff2 -o archivo.ttf
-fonttools ttLib.woff2 decompress ../web-cv/public/fonts/jetbrains-mono/jetbrains-mono.woff2 -o mono.ttf
-node scripts/render-header.mjs ../web-cv .
+mkdir -p ../header-work
+fonttools ttLib.woff2 decompress ../web-cv/public/fonts/archivo/archivo.woff2 -o ../header-work/archivo.ttf
+fonttools ttLib.woff2 decompress ../web-cv/public/fonts/jetbrains-mono/jetbrains-mono.woff2 -o ../header-work/mono.ttf
+node scripts/header/capture.mjs ../web-cv ../header-work
+ffmpeg -framerate 24 -i ../header-work/sat-%03d.png -c:v libwebp -pix_fmt bgra -quality 85 -loop 0 ../header-work/orbiter.webp
+node scripts/render-header.mjs ../web-cv ../header-work
 ```
 
 ## Project films

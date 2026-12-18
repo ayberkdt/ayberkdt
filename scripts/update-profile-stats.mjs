@@ -104,19 +104,44 @@ function card(title, description, updated, body) {
 }
 
 export function renderOverview(snapshot) {
+  // Icons share a 24 × 24 grid. Keep the same column centers on narrow screens.
   const metrics = [
-    ['Public repositories', snapshot.publicRepositories],
-    ['Stars earned', snapshot.stars],
-    ['Followers', snapshot.followers],
-    ['Source languages', snapshot.languages.length],
+    ['Public repositories', 'Repos', snapshot.publicRepositories,
+      'M4 19V5a3 3 0 0 1 3-3h13v15H7a2.5 2.5 0 0 0 0 5h13m-2-5v5M9 6v7'],
+    ['Stars', 'Stars', snapshot.stars,
+      'M12 2l3.1 6.4 7 1-5 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-5 7-1Z'],
+    ['Followers', 'Followers', snapshot.followers,
+      'M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M16 4a4 4 0 0 1 0 8m2 3a6 6 0 0 1 4 6'],
+    ['Languages', 'Languages', snapshot.languages.length,
+      'M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18'],
   ];
-  const body = metrics.map(([label, value], index) => {
-    const x = 24 + (index % 2) * 212;
-    const y = 99 + Math.floor(index / 2) * 89;
-    return `<text x="${x}" y="${y}" font-size="34" font-weight="700" fill="${colors[index]}">${number(value)}</text>
-    <text x="${x}" y="${y + 24}" font-size="13" fill="#cbd5e1">${label}</text>`;
-  }).join('\n    ');
-  return card('GitHub at a glance', metrics.map(([label, value]) => `${label}: ${value}`).join('. '), snapshot.updated, body);
+  const columns = metrics.map(([label, short, value, icon], index) => {
+    const halfWidth = number(value).length * 10;
+    return `
+    <g transform="translate(${120 + index * 240} 0)">
+      <path class="wide" transform="translate(${-17 - halfWidth} 30)" d="${icon}" fill="none" stroke="#eec18a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="wide" x="17" y="54" font-size="36" font-weight="600">${number(value)}</text>
+      <text class="wide" y="84" font-size="18" fill="#c3d3e6">${label}</text>
+      <text class="compact" y="56" font-size="54" font-weight="600">${number(value)}</text>
+      <text class="compact" y="96" font-size="34" fill="#c3d3e6">${short}</text>
+    </g>`;
+  }).join('');
+  const description = metrics.map(([name, , count]) => `${name}: ${count}`).join('. ');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="114" viewBox="0 0 960 114" role="img" aria-labelledby="title desc">
+  <title id="title">GitHub profile</title>
+  <desc id="desc">${escape(description)}. Updated ${escape(snapshot.updated)} UTC.</desc>
+  <style>
+    .compact { display: none }
+    @media (max-width: 620px) {
+      .wide { display: none }
+      .compact { display: inline }
+    }
+  </style>
+  <rect width="960" height="114" rx="10" fill="#080f1b"/>
+  <path d="M240 26v62M480 26v62M720 26v62" stroke="#28364a"/>
+  <g text-anchor="middle" fill="#fafafa" font-family="Segoe UI, Arial, sans-serif">${columns}
+  </g>
+</svg>\n`;
 }
 
 export function renderLanguages(snapshot) {

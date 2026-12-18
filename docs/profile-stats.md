@@ -1,6 +1,10 @@
 # Profile statistics
 
-The profile uses committed SVG cards instead of requesting a third-party stats service every time someone visits. GitHub serves the images directly from this repository.
+![Public repository statistics](../assets/stats/overview.svg)
+
+![Language share by source bytes](../assets/stats/languages.svg)
+
+[Source data](../assets/stats/snapshot.json) · [Update history](https://github.com/ayberkdt/ayberkdt/actions/workflows/update-profile-stats.yml)
 
 ## Refresh
 
