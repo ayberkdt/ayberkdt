@@ -2,7 +2,7 @@ import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const root = new URL('../', import.meta.url);
-const colors = ['#67e8f9', '#a78bfa', '#fbbf24', '#5eead4', '#fb7185', '#94a3b8'];
+const colors = ['#e4ae60', '#8ec7f7', '#80d1b5', '#c6adeb', '#fa907c', '#a0aabd'];
 const number = (value) => new Intl.NumberFormat('en-US').format(value);
 const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;',
@@ -89,14 +89,13 @@ function card(title, description, updated, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="440" height="280" viewBox="0 0 440 280" role="img" aria-labelledby="title desc">
   <title id="title">${escape(title)}</title>
   <desc id="desc">${escape(description)}</desc>
-  <defs><linearGradient id="accent"><stop stop-color="#67e8f9"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
-  <rect x="0.5" y="0.5" width="439" height="279" rx="18" fill="#0b1220" stroke="#263449"/>
-  <path d="M24 1h392" stroke="url(#accent)" stroke-width="2"/>
+  <rect x="0.5" y="0.5" width="439" height="279" rx="12" fill="#101217" stroke="#383b45"/>
+  <path d="M24 1h42" stroke="#e4ae60" stroke-width="2"/>
   <g font-family="Segoe UI, Arial, sans-serif">
-    <text x="24" y="38" font-size="19" font-weight="700" fill="#e2e8f0">${escape(title)}</text>
+    <text x="24" y="38" font-size="19" font-weight="700" fill="#f5f1e8">${escape(title)}</text>
     ${body}
-    <path d="M24 242h392" stroke="#263449"/>
-    <circle cx="28" cy="260" r="3" fill="#5eead4"/>
+    <path d="M24 242h392" stroke="#383b45"/>
+    <circle cx="28" cy="260" r="3" fill="#80d1b5"/>
     <text x="39" y="264" font-size="11" fill="#94a3b8">PUBLIC DATA · ${escape(updated)} UTC</text>
     <text x="416" y="264" text-anchor="end" font-size="11" fill="#94a3b8">@ayberkdt</text>
   </g>
