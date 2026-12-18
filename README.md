@@ -6,9 +6,9 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://ayberkdemirkanat.vercel.app/">Portfolio</a></strong> &nbsp;·&nbsp;
-  <a href="https://ayberkdemirkanat.vercel.app/research">Research</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/ayberk-demirkanat-68901722a">LinkedIn</a> &nbsp;·&nbsp;
+  <strong><a href="https://ayberkdemirkanat.vercel.app/">Portfolio</a></strong> ·
+  <a href="https://ayberkdemirkanat.vercel.app/research">Research</a> ·
+  <a href="https://www.linkedin.com/in/ayberk-demirkanat-68901722a">LinkedIn</a> ·
   <a href="mailto:ayberkdemirkanat@gmail.com">Email</a>
 </p>
 
@@ -24,17 +24,17 @@ I’m in my final year of astronautical engineering. I write software to study s
       <br>
       <strong><a href="https://ayberkdemirkanat.vercel.app/projects/sidera">Sidera</a></strong>
       <br>
-      Orbit determination and mission replay
+      Orbit estimation and mission replay
     </td>
     <td width="50%" valign="top">
       <a href="https://ayberkdemirkanat.vercel.app/projects/rocket-propulsion-lab"><picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="./assets/projects/nozzle-still.webp">
-        <img width="100%" src="./assets/projects/nozzle.webp" alt="A nozzle cross section shows the exhaust plume changing with ambient pressure.">
+        <img width="100%" src="./assets/projects/nozzle.webp" alt="Rocket Propulsion Lab. A nozzle cross section shows the exhaust plume changing with ambient pressure.">
       </picture></a>
       <br>
-      <strong><a href="https://github.com/ayberkdt/Rocket-Propulsion-Lab">Rocket Propulsion Lab</a></strong>
+      <strong><a href="https://github.com/ayberkdt/Rocket-Propulsion-Lab" title="Rocket Propulsion Lab">RPL</a></strong>
       <br>
-      Combustion, nozzle flow and heat transfer
+      Rocket engine and nozzle simulation
     </td>
   </tr>
   <tr>
@@ -66,7 +66,7 @@ I’m in my final year of astronautical engineering. I write software to study s
 ## Research and design
 
 **[Replaying Sentinel-1A](https://ayberkdemirkanat.vercel.app/projects/sidera)**<br>
-I built Sidera to simulate spacecraft missions around Earth, the Moon and Mars. To test it, I replayed the maneuvers in Sentinel-1A’s flight log and compared the orbit my code predicted with the one the satellite flew.
+I built Sidera to simulate spacecraft missions around Earth, the Moon and Mars. To test it, I replayed the maneuvers in Sentinel-1A’s flight log and compared the orbit my code predicted with the one the satellite flew. For missions in the design stage, I can feed thrust and mass flow from [Rocket Propulsion Lab](https://ayberkdemirkanat.vercel.app/projects/rocket-propulsion-lab) directly into Sidera.
 
 **[An engine cowling bracket, from 152 kg to 38.5 kg](https://ayberkdemirkanat.vercel.app/projects/topology-optimization)**<br>
 For EUROAVIA Ideathon 2026, our team replaced a steel bracket with a titanium design. We could change its shape and material, but every bolt and pin hole had to stay in place. I wrote the [analysis code](https://github.com/ayberkdt/team-beautiful) and checked the stresses against hand calculations and Ansys. Our team placed second.
