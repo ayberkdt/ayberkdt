@@ -1,27 +1,24 @@
-# Simulations on the profile
+# How the animations were made
 
-The [header](../astro-readme-header.svg) shows a family of 22 Earth–Moon L₂ halo orbits computed in [Sidera](https://ayberkdemirkanat.vercel.app/projects/sidera). The three markers follow uniformly timed trajectory samples in the rotating frame. One animation second represents one simulated day. The marker phases are independent.
+## Istanbul at dusk
 
-To rebuild the SVG, save the [trajectory data](https://ayberkdemirkanat.vercel.app/vendor/site/sidera/halo-l2.json) as `halo-l2.json` and run the following from the repository root.
+The [cover](../astro-readme-header.svg) uses the Earth textures from my [Sunumatik](https://ayberkdemirkanat.vercel.app/projects/sunumatik) scenes. The [renderer](../../scripts/render-header.mjs) projects the NASA day, night and cloud maps onto a sphere. The lighting is illustrative. The city marker sits at 41.10° N, 29.02° E. The moving point follows the visible arc of a projected circular orbit at an accelerated rate.
 
-```sh
-node scripts/render-header.mjs halo-l2.json
-```
+The lettering uses Archivo and JetBrains Mono. The SVG includes the rendered Earth and letter outlines, so it loads without external fonts, scripts or texture downloads.
 
-## Project clips
-
-The four loops come from my [portfolio](https://ayberkdemirkanat.vercel.app/projects). Each preview links to its project page. The clips retain their original timing and have no audio.
-
-| Preview | Source recording | Scene |
-| --- | --- | --- |
-| [Rocket Propulsion Lab](./nozzle.webp) | `rpl-card.mp4` | Flow separation inside an overexpanded nozzle. The colors show local Mach number. |
-| [Sidera](./sidera.webp) | `sidera-card-v3.mp4` | Mission tracks over lunar relief, a gravity map and a family of halo orbits. |
-| [toporlogy](./cantilever.webp) | `toporlogy-card.mp4` | Sunumatik’s 3D cantilever example illustrates the topology optimization problem that toporlogy solves. |
-| [Sunumatik](./black-hole.webp) | `sunumatik-card.mp4` | A ray-traced Schwarzschild black hole and its accretion disk. |
-
-For each source video, the animated WebP uses 16 frames per second. A still at one second accompanies it for clients that support the reduced motion preference. These FFmpeg commands reproduce the nozzle preview.
+To rebuild both cover variants, use a local copy of the portfolio with its assets and Node dependencies installed (`sharp` 0.35.6 and `fontkitten` 1.0.3). From the root of the profile repository, run these commands with FontTools and Brotli installed. Adjust the path to the portfolio as needed.
 
 ```sh
-ffmpeg -i rpl-card.mp4 -vf "fps=16,scale=544:340:flags=lanczos" -c:v libwebp_anim -quality 76 -loop 0 nozzle.webp
-ffmpeg -ss 1 -i rpl-card.mp4 -vf "scale=544:340:flags=lanczos" -frames:v 1 -c:v libwebp -quality 86 nozzle-still.webp
+fonttools ttLib.woff2 decompress ../web-cv/public/fonts/archivo/archivo.woff2 -o archivo.ttf
+fonttools ttLib.woff2 decompress ../web-cv/public/fonts/jetbrains-mono/jetbrains-mono.woff2 -o mono.ttf
+node scripts/render-header.mjs ../web-cv .
 ```
+
+## Project films
+
+The gallery uses silent animated WebP files at 16 frames per second. Each has a still for visitors who prefer reduced motion.
+
+- **[Sidera](./sidera.webp)** shows lunar mission tracks, a gravity map and a family of halo orbits. The source is my portfolio recording `sidera-card-v3.mp4`. The mission view exaggerates low altitudes using a logarithmic scale.
+- **[Rocket Propulsion Lab](./nozzle.webp)** uses the [nozzle scene](https://ayberkdemirkanat.vercel.app/projects/rocket-propulsion-lab) in export mode. Over 112 frames the ambient pressure follows a cosine from 101,325 Pa to vacuum and back. The nozzle area ratio stays at 20 and chamber pressure at 7 MPa. Tracer colors indicate local Mach number. Particle speeds and plume shading are illustrative.
+- **[toporlogy](./cantilever.webp)** uses the portfolio recording `toporlogy-card.mp4`. Sunumatik’s 3D cantilever solver illustrates the design problem studied in [toporlogy](https://github.com/ayberkdt/toporlogy).
+- **[Sunumatik](./black-hole.webp)** renders the Schwarzschild black hole scene at 640 × 400 with two samples per frame. The camera inclination varies from 71° to 87° and returns to its starting angle over seven seconds. The disk colors use the scene’s cinematic palette.
