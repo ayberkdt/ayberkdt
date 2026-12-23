@@ -5,15 +5,15 @@
   <path d="M24 1h42" stroke="#e4ae60" stroke-width="2"/>
   <g font-family="Segoe UI, Arial, sans-serif">
     <text x="24" y="38" font-size="19" font-weight="700" fill="#f5f1e8">Source languages</text>
-    <rect x="24.000" y="64" width="357.959" height="12" fill="#e4ae60"/>
-    <rect x="381.959" y="64" width="17.828" height="12" fill="#8ec7f7"/>
-    <rect x="399.788" y="64" width="7.374" height="12" fill="#80d1b5"/>
-    <rect x="407.162" y="64" width="2.954" height="12" fill="#c6adeb"/>
-    <rect x="410.115" y="64" width="2.311" height="12" fill="#fa907c"/>
-    <rect x="412.426" y="64" width="3.574" height="12" fill="#a0aabd"/>
+    <rect x="24.000" y="64" width="358.208" height="12" fill="#e4ae60"/>
+    <rect x="382.208" y="64" width="17.725" height="12" fill="#8ec7f7"/>
+    <rect x="399.932" y="64" width="7.348" height="12" fill="#80d1b5"/>
+    <rect x="407.281" y="64" width="2.886" height="12" fill="#c6adeb"/>
+    <rect x="410.167" y="64" width="2.260" height="12" fill="#fa907c"/>
+    <rect x="412.427" y="64" width="3.573" height="12" fill="#a0aabd"/>
     <circle cx="29" cy="99" r="4" fill="#e4ae60"/>
     <text x="42" y="103" font-size="13" fill="#e2e8f0">Python</text>
-    <text x="416" y="103" text-anchor="end" font-size="13" fill="#cbd5e1">91.3%</text>
+    <text x="416" y="103" text-anchor="end" font-size="13" fill="#cbd5e1">91.4%</text>
     <circle cx="29" cy="120" r="4" fill="#8ec7f7"/>
     <text x="42" y="124" font-size="13" fill="#e2e8f0">HTML</text>
     <text x="416" y="124" text-anchor="end" font-size="13" fill="#cbd5e1">4.5%</text>
@@ -22,7 +22,7 @@
     <text x="416" y="145" text-anchor="end" font-size="13" fill="#cbd5e1">1.9%</text>
     <circle cx="29" cy="162" r="4" fill="#c6adeb"/>
     <text x="42" y="166" font-size="13" fill="#e2e8f0">TeX</text>
-    <text x="416" y="166" text-anchor="end" font-size="13" fill="#cbd5e1">0.8%</text>
+    <text x="416" y="166" text-anchor="end" font-size="13" fill="#cbd5e1">0.7%</text>
     <circle cx="29" cy="183" r="4" fill="#fa907c"/>
     <text x="42" y="187" font-size="13" fill="#e2e8f0">CSS</text>
     <text x="416" y="187" text-anchor="end" font-size="13" fill="#cbd5e1">0.6%</text>
@@ -32,7 +32,7 @@
     <text x="24" y="230" font-size="11" fill="#94a3b8">CODE BYTES · NOTEBOOKS EXCLUDED</text>
     <path d="M24 242h392" stroke="#383b45"/>
     <circle cx="28" cy="260" r="3" fill="#80d1b5"/>
-    <text x="39" y="264" font-size="11" fill="#94a3b8">PUBLIC DATA · 2026-12-22 UTC</text>
+    <text x="39" y="264" font-size="11" fill="#94a3b8">PUBLIC DATA · 2026-12-23 UTC</text>
     <text x="416" y="264" text-anchor="end" font-size="11" fill="#94a3b8">@ayberkdt</text>
   </g>
 </svg>
