@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="114" viewBox="0 0 960 114" role="img" aria-labelledby="title desc">
   <title id="title">GitHub profile</title>
-  <desc id="desc">Public repositories: 19. Stars: 5. Followers: 5. Languages: 13. Updated 2026-12-26 UTC.</desc>
+  <desc id="desc">Public repositories: 19. Stars: 5. Followers: 5. Languages: 14. Updated 2026-12-27 UTC.</desc>
   <style>
     .compact { display: none }
     @media (max-width: 620px) {
@@ -34,9 +34,9 @@
     </g>
     <g transform="translate(840 0)">
       <path class="wide" transform="translate(-37 30)" d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18" fill="none" stroke="#eec18a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <text class="wide" x="17" y="54" font-size="36" font-weight="600">13</text>
+      <text class="wide" x="17" y="54" font-size="36" font-weight="600">14</text>
       <text class="wide" y="84" font-size="18" fill="#c3d3e6">Languages</text>
-      <text class="compact" y="56" font-size="54" font-weight="600">13</text>
+      <text class="compact" y="56" font-size="54" font-weight="600">14</text>
       <text class="compact" y="96" font-size="34" fill="#c3d3e6">Languages</text>
     </g>
   </g>
