@@ -1,8 +1,8 @@
 {
   "username": "ayberkdt",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "source": "GitHub REST API: public owned repositories and repository language bytes",
-  "publicRepositories": 19,
+  "publicRepositories": 21,
   "stars": 5,
   "followers": 5,
   "languageRepositories": [
@@ -23,7 +23,8 @@
     "team-beautiful",
     "uncertis",
     "uumk",
-    "vesp-uq"
+    "vesp-uq",
+    "wallpaper-engine"
   ],
   "languageExclusions": [
     "forks",
@@ -34,7 +35,7 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 132331257
+      "bytes": 137030412
     },
     {
       "name": "HTML",
@@ -46,15 +47,19 @@
     },
     {
       "name": "TeX",
-      "bytes": 905148
+      "bytes": 935762
     },
     {
       "name": "Lean",
-      "bytes": 780617
+      "bytes": 798490
     },
     {
       "name": "CSS",
       "bytes": 708724
+    },
+    {
+      "name": "C",
+      "bytes": 267021
     },
     {
       "name": "Rust",
@@ -73,16 +78,20 @@
       "bytes": 79025
     },
     {
+      "name": "C++",
+      "bytes": 69227
+    },
+    {
       "name": "PowerShell",
-      "bytes": 34474
+      "bytes": 35131
     },
     {
       "name": "Lua",
       "bytes": 23234
     },
     {
-      "name": "C++",
-      "bytes": 13995
+      "name": "HLSL",
+      "bytes": 7029
     },
     {
       "name": "Batchfile",
